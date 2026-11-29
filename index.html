@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ACCA Command">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>ACCA Command Centre | TX + FM March 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{
+ --bg:#f4f6fb;--surface:#fff;--ink:#172033;--muted:#69758a;--line:#e2e7f0;
+ --fm:#1677c8;--tx:#8755c7;--ok:#159b70;--gold:#d89417;--pink:#df4778;--hero:#111b3b;
+ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+:root[data-theme="dark"]{--bg:#0c1224;--surface:#151e35;--ink:#edf2ff;--muted:#a0acc2;--line:#2a3552;--fm:#55b6f4;--tx:#bd98f5;--ok:#45d2a0;--gold:#f5bd58;--pink:#ff7fa8;--hero:#202b5c;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1224;--surface:#151e35;--ink:#edf2ff;--muted:#a0acc2;--line:#2a3552;--fm:#55b6f4;--tx:#bd98f5;--ok:#45d2a0;--gold:#f5bd58;--pink:#ff7fa8;--hero:#202b5c;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 22px 64px}
+h1{font-size:clamp(27px,4vw,38px);font-weight:800;margin:0 0 5px;letter-spacing:-.04em}
+h2{font-size:17px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
+h2:before{content:"";width:5px;height:19px;border-radius:5px;background:var(--fm)}
+h3{font-size:15px;font-weight:700;margin:16px 0 7px}
+.sub{color:#d7def8;margin:0;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px rgba(20,35,70,.035)}
+.hero{background:linear-gradient(120deg,var(--hero),#273777);color:#fff;border-radius:22px;padding:26px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:5px solid var(--tx);box-shadow:0 12px 30px rgba(20,30,75,.16)}
+.hero h1{color:#fff}.hero .sub{color:#d7def8}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{--c:var(--fm);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:15px;min-width:0}
+.stat b{display:block;font-size:29px;font-weight:800;line-height:1.15;color:var(--c);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12px}
+.k1{--c:var(--gold)}.k2{--c:var(--fm)}.k3{--c:var(--ok)}.k4{--c:var(--pink)}
+.queue{border-color:color-mix(in srgb,var(--pink) 45%,var(--line));background:color-mix(in srgb,var(--pink) 3%,var(--surface))}
+.queue h2:before{background:var(--pink)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible,#fcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm{border-left:4px solid var(--fm);padding-left:11px}.tx{border-left:4px solid var(--tx);padding-left:11px}
+.ticks{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.ticks label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)}
+.ticks input,.row input{width:18px;height:18px;accent-color:var(--ok)}
+button{font:700 14px "Schibsted Grotesk",system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:11px;padding:12px 16px;margin-top:14px;cursor:pointer;transition:transform .15s,opacity .15s}
+button:hover{transform:translateY(-1px);opacity:.92}
+#msg{min-height:22px;color:var(--ok);font-weight:700;margin:8px 0 0;text-align:center}
+.note{color:var(--muted);font-size:12px;margin:8px 0 0}
+.dl{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.dl:last-child{border:0}.dl b{font-size:20px;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-bottom:1px solid var(--line)}li:last-child{border:0}li small{color:var(--muted);display:block}
+.bt{margin-top:0;background:var(--surface);color:var(--ink);border:1px solid var(--fm)}.bt.bx{border-color:var(--tx)}
+#tclock{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+#tbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tbox button{width:auto;margin:0 0 0 auto;padding:9px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#tmsg,#smsg{color:var(--ok);font-weight:700;margin:10px 0 0;min-height:22px}
+.pb{height:9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-bottom:7px}
+.pb i{display:block;height:100%;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border:0}.row span{flex:1 1 100%}.row label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;color:var(--ink)}
+.srow{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.srow>div{min-width:110px}.srow button{width:auto;margin:0;padding:11px 17px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding:8px 0}
+.lrow{margin-bottom:18px}.lb{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.lb button{width:auto;margin:0;padding:8px 12px}.lb input{width:78px}
+.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}
+.cell{aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--fm) calc(var(--p,0)*1%),var(--bg));border:1px solid var(--line)}
+.cell.today{outline:2px solid var(--gold)}.cell.tx{background:color-mix(in srgb,var(--tx) calc(var(--p,0)*1%),var(--bg));border-left:1px solid var(--line);padding:0}
+.srow select,#np,.fbar select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.qrow:last-child{border:0}
+.qt{flex:1;font-size:14px}.tag{font-weight:800;font-size:11px;color:#fff;border-radius:6px;padding:4px 8px}.tf{background:var(--fm)}.tt{background:var(--tx)}
+.qb{width:auto;margin:0;padding:8px 11px;font-size:12px;background:var(--pink);color:#fff;white-space:nowrap}.rb{background:var(--ok)}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.rg svg{width:100%;max-width:110px}.rg b{display:block;font-size:13px}.rg span{font-size:11px;color:var(--muted)}
+svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}.fmd{background:var(--fm)}.txd{background:var(--tx)}.gd{background:var(--gold)}
+.fcard{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:16px;border:2px solid var(--c,var(--fm));background:color-mix(in srgb,var(--c,var(--fm)) 8%,var(--surface));cursor:pointer;font-size:18px;font-weight:700;white-space:pre-line;margin:14px 0}
+.fcard small{color:var(--muted);margin-bottom:10px;font-size:12px;font-weight:600}
+.two .miss{margin-top:0;background:var(--pink);color:#fff}.two .got{margin-top:0;background:var(--ok);color:#fff}
+#fdel{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 12px;font-size:13px;margin:8px 0 0;width:auto}
+#fshuf{width:auto;margin:0;padding:10px 14px}.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fbar label{margin:0}
+@media(max-width:560px){main{padding:16px 12px 40px}.hero{padding:21px 18px}.card{padding:16px;border-radius:15px}.qrow{align-items:flex-start;flex-wrap:wrap}.qt{flex:1 1 calc(100% - 55px)}.qb{margin-left:38px}.rings{gap:3px}.rg b{font-size:11px}.rg span{font-size:10px}.dl b{font-size:17px}}
+.erritem{padding:10px 0;border-bottom:1px solid var(--line)}.erritem:last-child{border:0}.erritem b{font-size:13px}.erritem p{margin:3px 0;color:var(--muted);font-size:13px}.erritem button{width:auto;margin:6px 0 0;padding:6px 10px;font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div><h1>ACCA Command Centre</h1><p class="sub">TX + FM · March 2027 attempt · Learn, practise, revise, repeat.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="themeToggle" style="margin:0;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 12px">Toggle theme</button><div class="chip" id="xd">-</div></div></header>
+
+<div class="stats">
+<div class="stat k1"><b id="streak">0</b><span>day streak</span></div>
+<div class="stat k2"><b id="week">0h</b><span>last 7 days</span></div>
+<div class="stat k3"><b id="days">0</b><span>days logged</span></div>
+<div class="stat k4"><b id="qp">0</b><span>chapters waiting for questions</span></div>
+</div>
+
+<section class="card" id="targetCard">
+ <h2>Daily study target</h2>
+ <div class="dl"><span>Today's logged study time</span><b id="todayTime">0m</b></div>
+ <div class="pb"><i id="targetFill" style="width:0%;background:var(--ok)"></i></div>
+ <div class="dl"><span>Target for the day</span><b><span id="targetLabel">210</span> min</b></div>
+ <label for="targetMinutes">Adjust daily target (minutes)</label>
+ <div class="srow"><input id="targetMinutes" type="number" min="30" max="600" step="15" value="210"><button type="button" id="saveTarget">Save target</button></div>
+ <p class="note">A consistent 3–4 hour study window is a useful planning baseline. The target is adjustable; it is not a measure of your worth or a guarantee of a rank.</p>
+ <p id="targetMsg" class="note" role="status"></p>
+</section>
+
+<section class="card queue">
+<h2>Questions to solve next</h2>
+<p class="note" style="margin:0 0 8px">A chapter is only finished once its questions are solved. Learn it, then solve it.</p>
+<div id="queue"></div>
+</section>
+
+<section class="card">
+<h2>Revise today</h2>
+<div id="rev"></div>
+</section>
+
+<section class="card">
+<h2>Can’t start? Do 10 minutes</h2>
+<p class="note" style="margin:0 0 12px">Pick a paper. When the timer ends, the 10 minutes are logged for you.</p>
+<div class="two" id="tbtns"><button type="button" class="bt" data-p="FM">Start FM</button><button type="button" class="bt bx" data-p="TX">Start TX</button></div>
+<div id="tbox" hidden><div id="tclock">10:00</div><span id="tpaper"></span><button type="button" id="tstop">Stop</button></div>
+<p id="tmsg" role="status"></p>
+</section>
+
+<section class="card">
+<h2>Log a day</h2>
+<label for="date">Date</label>
+<input type="date" id="date">
+<div class="two">
+<div class="fm"><label for="fm">FM minutes</label><input type="number" id="fm" min="0" max="900" step="5" inputmode="numeric"></div>
+<div class="tx"><label for="tx">TX minutes</label><input type="number" id="tx" min="0" max="900" step="5" inputmode="numeric"></div>
+</div>
+<div class="ticks">
+<label><input type="checkbox" id="am"> Morning session done</label>
+<label><input type="checkbox" id="pm"> Night session done</label>
+</div>
+<label for="topic">What I studied</label>
+<input type="text" id="topic" maxlength="140" placeholder="e.g. FM working capital, TX income tax">
+<label for="next">First thing tomorrow</label>
+<input type="text" id="next" maxlength="140" placeholder="One small, specific task">
+<button id="save" type="button">Save entry</button>
+<p id="msg" role="status"></p>
+</section>
+
+<section class="card">
+<h2>Study minutes, last 14 days</h2>
+<div id="cbars"></div>
+<p class="note"><span class="dot fmd"></span>FM<span class="dot txd"></span>TX. Today is highlighted.</p>
+</section>
+
+<section class="card">
+<h2>Where you stand</h2>
+<div class="rings" id="crings"></div>
+</section>
+
+<section class="card">
+<h2>Lectures watched</h2>
+<div id="lec"></div>
+<p class="note">FM: Anshul Mittal playlist (68 videos). TX: OpenTuition FA2025 playlist (61 videos). Change a total if a playlist changes.</p>
+</section>
+
+<section class="card">
+<h2>Chapter progress</h2>
+<p class="note" style="margin:0">Tick Learned when you finish a chapter, then tick Questions solved once you have worked through its questions. A learned chapter without solved questions shows in the queue at the top.</p>
+<p class="note">Page counts come from the Kaplan contents pages. ACCA lists no FM syllabus changes for 2026/27, so the FM book still applies.</p>
+<div id="syl"></div>
+</section>
+
+<section class="card">
+<h2>Practice scores</h2>
+<div class="srow">
+<div><label for="sp">Paper</label><select id="sp"><option>FM</option><option>TX</option></select></div>
+<div style="flex:1"><label for="sv">Score (%)</label><input type="number" id="sv" min="0" max="100" inputmode="numeric"></div>
+<button type="button" id="sadd">Add</button>
+</div>
+<p id="smsg" role="status"></p>
+<div id="cscore"></div>
+<ul id="slist"></ul>
+<p class="note">The pass mark is 50%. Log full mocks and timed sections here.</p>
+</section>
+
+<section class="card">
+ <h2>Exam error log</h2>
+ <p class="note" style="margin:0 0 8px">Record mistakes from practice and revisit the reason, not just the correct answer.</p>
+ <div class="two">
+  <div><label for="errPaper">Paper</label><select id="errPaper"><option>TX</option><option>FM</option></select></div>
+  <div><label for="errTopic">Topic</label><input type="text" id="errTopic" maxlength="100" placeholder="e.g. corporation tax"></div>
+ </div>
+ <label for="errMistake">What went wrong?</label><input type="text" id="errMistake" maxlength="220" placeholder="e.g. missed a tax adjustment">
+ <label for="errFix">Correct approach / lesson</label><input type="text" id="errFix" maxlength="260" placeholder="What will I do differently next time?">
+ <button type="button" id="errAdd">Add to error log</button>
+ <p id="errMsg" class="note" role="status"></p><ul id="errList"></ul>
+</section>
+<section class="card">
+ <h2>Backup & restore</h2>
+ <p class="note" style="margin:0 0 8px">Export your progress to move it between your computer and iPhone or keep a safe copy.</p>
+ <div class="two"><button type="button" id="exportData">Export backup</button><button type="button" id="importTrigger" class="bt">Import backup</button></div>
+ <input type="file" id="importFile" accept="application/json,.json" hidden>
+ <p id="backupMsg" class="note" role="status"></p>
+</section>
+<section class="card">
+<h2>Flashcards</h2>
+<div class="fbar"><label for="ff" style="margin:0">Deck</label><select id="ff"><option>All</option><option>FM</option><option>TX</option><option>Mine</option></select><button type="button" id="fshuf">Shuffle</button></div>
+<div id="fcard" role="button" tabindex="0" aria-label="Flashcard, tap to flip"></div>
+<div class="two"><button type="button" class="miss" id="fmiss">Missed it</button><button type="button" class="got" id="fgot">Got it</button></div>
+<button type="button" id="fdel" hidden>Delete this card</button>
+<p class="note" id="fstat"></p>
+<details><summary>Add your own card</summary>
+<label for="np">Paper</label><select id="np"><option>FM</option><option>TX</option></select>
+<label for="nq">Front (question)</label><input type="text" id="nq" maxlength="160">
+<label for="na">Back (answer)</label><input type="text" id="na" maxlength="300">
+<button type="button" id="nadd">Add card</button>
+<p id="nmsg" role="status" style="color:var(--ok);font-weight:600;margin:8px 0 0"></p>
+</details>
+<p class="note">TX figures come from the rates table in your Kaplan text, which is also given to you in the exam, so focus on knowing how to apply them. Check the FM formulas against the formula sheet in your book.</p>
+</section>
+
+<section class="card">
+<h2>Deadlines</h2>
+<div class="dl"><span>Finish learning both books</span><b id="d1">-</b></div>
+<div class="dl"><span>Lectures to watch per day to hit it</span><b id="d3">-</b></div>
+<div class="dl"><span>March exam</span><b id="d2">Set date</b></div>
+<label for="exam">March exam date</label>
+<input type="date" id="exam">
+<label for="dl">Content deadline</label>
+<input type="date" id="dl">
+<p class="note">Check the exact FM and TX dates on the ACCA site, then enter the first one here.</p>
+</section>
+
+<section class="card">
+<h2>Last 12 weeks</h2>
+<div class="grid" id="grid" aria-label="Heat map of study minutes per day"></div>
+<p class="note">Darker means more minutes. The outlined square is today.</p>
+</section>
+
+<section class="card">
+<h2>Recent entries</h2>
+<ul id="recent"></ul>
+</section>
+</main>
+<script>
+(function(){
+var KEY="acca-journey-v1";
+var S={entries:{},exam:"",targetMinutes:210,errorLog:[]};
+var ref=null;
+function $(i){return document.getElementById(i)}
+function z(n){return String(n).padStart(2,"0")}
+function ds(d){return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function mins(e){return e?(+e.fm||0)+(+e.tx||0):0}
+function fmt(m){var h=Math.floor(m/60),r=m%60;return h?h+"h"+(r?" "+r+"m":""):r+"m"}
+var todayD=new Date(),today=ds(todayD);
+
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.entries)S=p}}catch(e){}
+
+function persist(){
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(ref){try{ref.set(JSON.parse(JSON.stringify(S))).catch(function(){})}catch(e){}}
+}
+
+function fill(d){
+ var e=S.entries[d]||{};
+ $("fm").value=e.fm||"";$("tx").value=e.tx||"";
+ $("am").checked=!!e.am;$("pm").checked=!!e.pm;
+ $("topic").value=e.topic||"";$("next").value=e.next||"";
+}
+
+function daysTo(str){
+ var t=new Date(str+"T00:00:00"),n=new Date(today+"T00:00:00");
+ return Math.round((t-n)/86400000);
+}
+function leftText(str){
+ var n=daysTo(str);
+ return n>0?n+" days":(n===0?"Today":"Passed");
+}
+
+function render(){
+ var s=0,d=new Date(todayD);
+ if(mins(S.entries[ds(d)])===0)d=addDays(d,-1);
+ while(mins(S.entries[ds(d)])>0){s++;d=addDays(d,-1)}
+ $("streak").textContent=s;
+ var w=0;for(var i=0;i<7;i++)w+=mins(S.entries[ds(addDays(todayD,-i))]);
+ $("week").textContent=fmt(w);
+ var n=0;for(var k in S.entries)if(mins(S.entries[k])>0)n++;
+ $("days").textContent=n;
+ $("d2").textContent=S.exam?leftText(S.exam):"Set date";
+ $("exam").value=S.exam||"";
+ renderExtra();
+
+ var g=$("grid");g.textContent="";
+ for(var j=83;j>=0;j--){
+  var dd=ds(addDays(todayD,-j)),m=mins(S.entries[dd]);
+  var c=document.createElement("div");
+  c.className="cell"+(dd===today?" today":"");
+  c.style.setProperty("--p",m?Math.min(100,25+m/240*75):0);
+  c.title=dd+": "+(m?fmt(m):"no study");
+  g.appendChild(c);
+ }
+
+ var ul=$("recent");ul.textContent="";
+ var keys=Object.keys(S.entries).filter(function(k){return mins(S.entries[k])>0||S.entries[k].topic}).sort().reverse().slice(0,7);
+ if(!keys.length){var li=document.createElement("li");li.textContent="No entries yet. Log today to start your streak.";ul.appendChild(li)}
+ keys.forEach(function(k){
+  var e=S.entries[k],li=document.createElement("li");
+  var a=document.createElement("span");a.textContent=k+": FM "+(+e.fm||0)+"m, TX "+(+e.tx||0)+"m";
+  li.appendChild(a);
+  if(e.topic){var t=document.createElement("small");t.textContent=e.topic;li.appendChild(t)}
+  ul.appendChild(li);
+ });
+}
+
+var CH={
+FM:[["The financial management function",34],["Basic investment appraisal techniques",20],["Investment appraisal: discounted cash flow techniques",38],["Investment appraisal: further aspects of DCF",30],["Asset investment decisions and capital rationing",24],["Investment appraisal under uncertainty",32],["Working capital management",38],["Working capital: inventory control",24],["Working capital: receivables and payables",38],["Working capital: cash and funding strategies",40],["The economic environment for business",26],["Financial markets and the treasury function",38],["Foreign exchange risk",42],["Interest rate risk",22],["Sources of finance",46],["Dividend policy",12],["The cost of capital",54],["Capital structure",34],["Financial ratios",28],["Business valuations and market efficiency",38]],
+TX:[["The UK tax system",16],["Basic income tax computation",60],["Income tax: additional aspects",26],["Property income",24],["Employment income",60],["Pensions",30],["Income from self-employment",44],["Capital allowances",56],["Partnerships",18],["Trading losses for individuals",36],["National insurance",24],["Tax administration for individuals",36],["Corporation tax",62],["Losses for companies",38],["Groups of companies",34],["Tax administration for a company",20],["Computation of gains and tax payable",26],["Computation of gains: special rules",34],["CGT: shares and securities for individuals",22],["CGT: reliefs for individuals",62],["Chargeable gains for companies",32],["Inheritance tax",60],["VAT: outline",34],["VAT: administration and overseas aspects",26]]
+};
+var openP={};
+var tm=null;
+function tot(p){return CH[p].reduce(function(a,c){return a+c[1]},0)}
+function learnedPages(p){var s=0;CH[p].forEach(function(c,i){var st=S.ch[p][i];if(st&&st.l)s+=c[1]});return s}
+function renderLec(){
+ S.lec=S.lec||{};
+ var DEF={FM:68,TX:61},host=$("lec");host.textContent="";
+ ["FM","TX"].forEach(function(p){
+  var L=S.lec[p]=S.lec[p]||{done:0,total:DEF[p]};
+  var w=document.createElement("div");w.className="lrow";
+  var t=document.createElement("b");t.textContent=p+": "+L.done+" of "+L.total+" lectures watched";w.appendChild(t);
+  var pb=document.createElement("div");pb.className="pb";pb.style.marginTop="6px";
+  var fb=document.createElement("i");fb.style.width=Math.round(L.done/L.total*100)+"%";fb.style.background=p==="FM"?"var(--fm)":"var(--tx)";
+  pb.appendChild(fb);w.appendChild(pb);
+  var r=document.createElement("div");r.className="lb";
+  function mk(txt,d){var b=document.createElement("button");b.type="button";b.textContent=txt;b.addEventListener("click",function(){var n=L.done+d;if(n<0||n>L.total)return;L.done=n;persist();renderLec();renderPace()});return b}
+  r.appendChild(mk("-1",-1));r.appendChild(mk("+1 watched",1));
+  var tl=document.createElement("label");tl.textContent="Total";tl.style.margin="0 0 0 auto";tl.htmlFor="lt"+p;r.appendChild(tl);
+  var ti=document.createElement("input");ti.type="number";ti.id="lt"+p;ti.min="1";ti.value=L.total;
+  ti.addEventListener("change",function(){var v=parseInt(ti.value,10);if(v>=1){L.total=v;if(L.done>v)L.done=v;persist();renderLec();renderPace()}});
+  r.appendChild(ti);w.appendChild(r);host.appendChild(w);
+ });
+}
+function renderPace(){
+ var left=0;["FM","TX"].forEach(function(p){var L=(S.lec&&S.lec[p])||{done:0,total:p==="FM"?68:61};left+=L.total-L.done});
+ var dl=S.dl||"2027-01-15",n=daysTo(dl);
+ $("dl").value=dl;
+ $("d1").textContent=leftText(dl);
+ $("xd").textContent=S.exam?("March exam: "+leftText(S.exam)):"Add your exam date below";
+ $("d3").textContent=left===0?"All watched":(n>0?(Math.ceil(left/n*10)/10)+" lectures":"-");
+}
+function lecOf(p){return (S.lec&&S.lec[p])||{done:0,total:p==="FM"?68:61}}
+function drawBars(){
+ var a=[],mx=120,i;
+ for(i=13;i>=0;i--){var d=ds(addDays(todayD,-i)),e=S.entries[d]||{};a.push({fm:+e.fm||0,tx:+e.tx||0,day:new Date(d+"T00:00:00").getDate(),t:i===0});mx=Math.max(mx,(+e.fm||0)+(+e.tx||0))}
+ mx=Math.ceil(mx/60)*60;
+ var W=340,H=170,L=34,B=22,T=8,cw=(W-L-4)/14,h=H-B-T;
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Minutes studied per day for the last 14 days">';
+ [0,.5,1].forEach(function(f){var y=T+h-f*h;s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+Math.round(f*mx)+'</text>'});
+ a.forEach(function(x,k){
+  var bx=L+k*cw+3,bw=cw-6,hf=x.fm/mx*h,ht=x.tx/mx*h;
+  if(x.fm)s+='<rect x="'+bx+'" y="'+(T+h-hf)+'" width="'+bw+'" height="'+hf+'" rx="3" fill="var(--fm)"/>';
+  if(x.tx)s+='<rect x="'+bx+'" y="'+(T+h-hf-ht)+'" width="'+bw+'" height="'+ht+'" rx="3" fill="var(--tx)"/>';
+  s+='<text x="'+(bx+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" font-weight="'+(x.t?800:400)+'" fill="'+(x.t?"var(--gold)":"var(--muted)")+'">'+x.day+'</text>';
+ });
+ $("cbars").innerHTML=s+'</svg>';
+}
+function ring(pct,color,label,sub){
+ var c=2*Math.PI*34,o=c*(1-pct/100);
+ return '<div class="rg"><svg viewBox="0 0 88 88" role="img" aria-label="'+label+' '+pct+' percent"><circle cx="44" cy="44" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="44" cy="44" r="34" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">'+pct+'%</text></svg><b>'+label+'</b><span>'+sub+'</span></div>';
+}
+function drawRings(){
+ var f=lecOf("FM"),t=lecOf("TX"),solved=0,all=0;
+ ["FM","TX"].forEach(function(p){CH[p].forEach(function(c,i){all++;if(S.ch[p][i]&&S.ch[p][i].p)solved++})});
+ $("crings").innerHTML=ring(Math.round(f.done/f.total*100),"var(--fm)","FM lectures",f.done+" of "+f.total)+ring(Math.round(t.done/t.total*100),"var(--tx)","TX lectures",t.done+" of "+t.total)+ring(Math.round(solved/all*100),"var(--pink)","Questions solved",solved+" of "+all+" chapters");
+}
+function drawScores(){
+ var host=$("cscore");
+ if(!S.scores||!S.scores.length){host.innerHTML="";return}
+ var W=340,H=150,L=30,B=14,T=8,h=H-B-T,w=W-L-10;
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Practice scores over time">';
+ [0,50,100].forEach(function(v){var y=T+h-v/100*h;s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="'+(v===50?"var(--gold)":"var(--line)")+'"'+(v===50?' stroke-dasharray="5 4"':'')+'/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+v+'</text>'});
+ [["FM","var(--fm)"],["TX","var(--tx)"]].forEach(function(q){
+  var pts=S.scores.filter(function(x){return x.paper===q[0]}).slice(-8);
+  if(!pts.length)return;
+  var xy=pts.map(function(x,i){return [L+(pts.length===1?w/2:i*w/(pts.length-1)),T+h-x.score/100*h,x.score]});
+  if(xy.length>1)s+='<polyline fill="none" stroke="'+q[1]+'" stroke-width="3" stroke-linejoin="round" points="'+xy.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'"/>';
+  xy.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="'+q[1]+'"><title>'+q[0]+' '+p[2]+'%</title></circle>'});
+ });
+ host.innerHTML=s+'</svg><p class="note"><span class="dot fmd"></span>FM <span class="dot txd"></span>TX <span class="dot gd"></span>50% pass mark</p>';
+}
+function renderQueue(){
+ var q=[];
+ ["FM","TX"].forEach(function(p){CH[p].forEach(function(c,i){var st=S.ch[p][i]||{};if(st.l&&!st.p)q.push([p,i])})});
+ $("qp").textContent=q.length;
+ var host=$("queue");host.textContent="";
+ if(!q.length){var e=document.createElement("p");e.className="note";e.style.margin="0";e.textContent="Nothing waiting. Tick a chapter as Learned below and its questions will show up here.";host.appendChild(e);return}
+ q.slice(0,6).forEach(function(x){
+  var p=x[0],i=x[1],row=document.createElement("div");row.className="qrow";
+  var tag=document.createElement("span");tag.className="tag "+(p==="FM"?"tf":"tt");tag.textContent=p;
+  var tx=document.createElement("span");tx.className="qt";tx.textContent="Ch "+(i+1)+". "+CH[p][i][0];
+  var b=document.createElement("button");b.type="button";b.className="qb";b.textContent="Questions solved";
+  b.addEventListener("click",function(){S.ch[p][i]=S.ch[p][i]||{};S.ch[p][i].p=true;persist();renderExtra()});
+  row.appendChild(tag);row.appendChild(tx);row.appendChild(b);host.appendChild(row);
+ });
+ if(q.length>6){var m=document.createElement("p");m.className="note";m.textContent="and "+(q.length-6)+" more waiting";host.appendChild(m)}
+}
+function renderViz(){renderQueue();renderRev();drawBars();drawRings();drawScores()}
+var GAP=[3,7,14];
+var DECK=[
+{p:"FM",q:"NPV decision rule and formula",a:"NPV = sum of (cash flow x discount factor) minus initial investment.\nAccept the project if NPV is positive."},
+{p:"FM",q:"IRR by interpolation",a:"IRR = a + [NPVa / (NPVa - NPVb)] x (b - a)\nwhere a and b are the two discount rates tried."},
+{p:"FM",q:"Payback: main weakness",a:"It ignores the time value of money and any cash flows after the payback point."},
+{p:"FM",q:"Accounting rate of return (ARR)",a:"ARR = average annual accounting profit / initial investment (or average investment).\nCompare with the target return."},
+{p:"FM",q:"Fisher equation",a:"(1 + money rate) = (1 + real rate) x (1 + inflation rate)"},
+{p:"FM",q:"Economic order quantity (EOQ)",a:"EOQ = square root of (2 x Co x D / Ch)\nCo = ordering cost per order, D = annual demand, Ch = holding cost per unit per year."},
+{p:"FM",q:"Miller-Orr model",a:"Spread = 3 x [(0.75 x transaction cost x variance of cash flows) / interest rate] to the power of 1/3\nReturn point = lower limit + 1/3 x spread\nUpper limit = lower limit + spread"},
+{p:"FM",q:"Cash operating cycle",a:"Inventory days + receivables days - payables days"},
+{p:"FM",q:"Interest rate parity (forward rate)",a:"F0 = S0 x (1 + interest rate of the quoted currency) / (1 + interest rate of the base currency)"},
+{p:"FM",q:"Purchasing power parity (future spot rate)",a:"S1 = S0 x (1 + inflation of the quoted currency) / (1 + inflation of the base currency)"},
+{p:"FM",q:"CAPM",a:"Required return = Rf + beta x (Rm - Rf)"},
+{p:"FM",q:"Dividend valuation model and cost of equity",a:"P0 = D0 (1 + g) / (Ke - g)\nSo Ke = D0 (1 + g) / P0 + g"},
+{p:"FM",q:"Dividend growth from retained profit",a:"g = b x r\nb = proportion of profit retained, r = return on reinvested funds."},
+{p:"FM",q:"Cost of preference shares",a:"Kp = preference dividend / market price"},
+{p:"FM",q:"Cost of irredeemable debt (after tax)",a:"Kd = interest x (1 - tax rate) / market price"},
+{p:"FM",q:"WACC",a:"WACC = [Ke x Ve + Kd x Vd] / (Ve + Vd)\nUse market values for the weights."},
+{p:"FM",q:"Asset beta (ungearing)",a:"Ba = [Ve / (Ve + Vd(1 - T))] x Be + [Vd(1 - T) / (Ve + Vd(1 - T))] x Bd"},
+{p:"TX",q:"Income tax rates (normal)",a:"Basic 20% on the first £37,700\nHigher 40% up to £125,140\nAdditional 45% above £125,140"},
+{p:"TX",q:"Dividend tax rates and nil rate band",a:"Basic 8.75%, higher 33.75%, additional 39.35%\nDividend nil rate band: £500"},
+{p:"TX",q:"Personal allowance and when it is lost",a:"£12,570\nReduced when adjusted net income is over £100,000, and zero at £125,140 or more."},
+{p:"TX",q:"Savings income nil rate band and starting rate",a:"Basic rate taxpayers £1,000, higher rate taxpayers £500\n0% starting rate for savings within the first £5,000 of taxable income."},
+{p:"TX",q:"Class 1 employee NIC",a:"Nil up to £12,570\n8% from £12,571 to £50,270\n2% above £50,270"},
+{p:"TX",q:"Class 1 employer NIC and employment allowance",a:"15% on earnings above £5,000\nEmployment allowance: £10,500"},
+{p:"TX",q:"Class 4 NIC and Class 1A",a:"Class 4: nil to £12,570, 6% to £50,270, 2% above\nClass 1A: 15%"},
+{p:"TX",q:"Capital allowances rates",a:"Main pool 18%, special rate pool 6%\nAIA 100% on up to £1,000,000\nStructures and buildings 3% straight line"},
+{p:"TX",q:"Pension scheme limits",a:"Annual allowance £60,000, minimum allowance £10,000, income limit £260,000\nMaximum contribution with no earnings: £3,600"},
+{p:"TX",q:"Corporation tax rates and limits",a:"Small profits rate 19%, main rate 25%\nLower limit £50,000, upper limit £250,000\nMarginal relief = (upper limit - augmented profits) x taxable total profits / augmented profits x 3/200"},
+{p:"TX",q:"VAT key limits",a:"Standard rate 20%\nRegistration limit £90,000, deregistration limit £88,000"},
+{p:"TX",q:"Inheritance tax rates and bands",a:"Nil rate band £325,000, residence nil rate band £175,000\nLifetime rate 20%, death rate 40%"},
+{p:"TX",q:"Inheritance tax taper relief",a:"3 to 4 years before death: 20%\n4 to 5 years: 40%\n5 to 6 years: 60%\n6 to 7 years: 80%"},
+{p:"TX",q:"Capital gains tax rates",a:"Lower rate 18%, higher rate 24%\nAnnual exempt amount £3,000\nBusiness asset disposal relief: 14% on up to £1,000,000 lifetime gains"}
+];
+var fc={deck:[],i:0,flip:false,got:0};
+function buildDeck(){
+ var f=$("ff").value,all=DECK.map(function(c){return {p:c.p,q:c.q,a:c.a}});
+ (S.cards||[]).forEach(function(c,k){all.push({p:c.p,q:c.q,a:c.a,mine:true,k:k})});
+ all=all.filter(function(c){return f==="All"||(f==="Mine"?c.mine:c.p===f)});
+ for(var i=all.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=all[i];all[i]=all[j];all[j]=t}
+ fc.deck=all;fc.i=0;fc.flip=false;fc.got=0;showCard();
+}
+function showCard(){
+ var host=$("fcard"),c=fc.deck[fc.i];host.textContent="";
+ $("fdel").hidden=true;
+ if(!fc.deck.length){host.textContent="No cards here yet. Add your own below.";$("fstat").textContent="";return}
+ if(!c){host.textContent="Round finished. Press Shuffle to go again.";$("fstat").textContent=fc.got+" cards got it";return}
+ host.style.setProperty("--c",c.p==="TX"?"var(--tx)":"var(--fm)");
+ var sm=document.createElement("small");sm.textContent=c.p+(c.mine?" (your card)":"")+(fc.flip?": answer":": question");
+ var tx=document.createElement("div");tx.textContent=fc.flip?c.a:c.q;
+ host.appendChild(sm);host.appendChild(tx);
+ $("fdel").hidden=!c.mine;
+ $("fstat").textContent="Cards left: "+(fc.deck.length-fc.i)+". Got it: "+fc.got+". Tap the card to flip it.";
+}
+function nextCard(got){
+ var c=fc.deck[fc.i];if(!c)return;
+ if(got)fc.got++;else fc.deck.push(c);
+ fc.i++;fc.flip=false;showCard();
+}
+$("fcard").addEventListener("click",function(){if(fc.deck[fc.i]){fc.flip=!fc.flip;showCard()}});
+$("fcard").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&fc.deck[fc.i]){e.preventDefault();fc.flip=!fc.flip;showCard()}});
+$("fgot").addEventListener("click",function(){nextCard(true)});
+$("fmiss").addEventListener("click",function(){nextCard(false)});
+$("fshuf").addEventListener("click",buildDeck);
+$("ff").addEventListener("change",buildDeck);
+$("fdel").addEventListener("click",function(){var c=fc.deck[fc.i];if(!c||!c.mine)return;S.cards.splice(c.k,1);persist();buildDeck()});
+$("nadd").addEventListener("click",function(){
+ var q=$("nq").value.trim(),a=$("na").value.trim();
+ if(!q||!a){$("nmsg").textContent="Fill in both the front and the back.";return}
+ S.cards=S.cards||[];S.cards.push({p:$("np").value,q:q,a:a});persist();
+ $("nq").value="";$("na").value="";$("nmsg").textContent="Card added.";buildDeck();
+});
+function renderRev(){
+ var host=$("rev");host.textContent="";
+ var due=[],changed=false;
+ ["FM","TX"].forEach(function(p){CH[p].forEach(function(c,i){
+  var st=S.ch[p][i];if(!st||!st.l)return;
+  if(!st.ld){st.ld=today;changed=true}
+  var r=st.r||0;if(r>=3)return;
+  var dd=ds(addDays(new Date(st.ld+"T00:00:00"),GAP[r]));
+  if(dd<=today)due.push([p,i,r,-daysTo(dd)]);
+ })});
+ if(changed)persist();
+ if(!due.length){var e=document.createElement("p");e.className="note";e.style.margin="0";e.textContent="No revision due today. Chapters you mark as Learned come back here after 3, 7 and 14 days.";host.appendChild(e);return}
+ due.slice(0,6).forEach(function(x){
+  var p=x[0],i=x[1],row=document.createElement("div");row.className="qrow";
+  var tag=document.createElement("span");tag.className="tag "+(p==="FM"?"tf":"tt");tag.textContent=p;
+  var tx=document.createElement("span");tx.className="qt";
+  tx.textContent="Ch "+(i+1)+". "+CH[p][i][0]+" (revision "+(x[2]+1)+" of 3"+(x[3]>0?", "+x[3]+" day"+(x[3]>1?"s":"")+" late":"")+")";
+  var b=document.createElement("button");b.type="button";b.className="qb rb";b.textContent="Revised";
+  b.addEventListener("click",function(){S.ch[p][i].r=(S.ch[p][i].r||0)+1;persist();renderExtra()});
+  row.appendChild(tag);row.appendChild(tx);row.appendChild(b);host.appendChild(row);
+ });
+ if(due.length>6){var m=document.createElement("p");m.className="note";m.textContent="and "+(due.length-6)+" more due";host.appendChild(m)}
+}
+function renderExtra(){
+ S.ch=S.ch||{};S.scores=S.scores||[];
+ var host=$("syl");host.textContent="";
+ ["FM","TX"].forEach(function(p){
+  S.ch[p]=S.ch[p]||{};
+  var lp=learnedPages(p),T=tot(p),pr=0;
+  CH[p].forEach(function(c,i){if(S.ch[p][i]&&S.ch[p][i].p)pr++});
+  var pct=Math.round(lp/T*100);
+  var det=document.createElement("details");det.open=!!openP[p];
+  det.addEventListener("toggle",function(){openP[p]=det.open});
+  var sm=document.createElement("summary");
+  sm.textContent=p+": "+pct+"% learned ("+lp+" of "+T+" pages), "+pr+" of "+CH[p].length+" chapters with questions solved";
+  det.appendChild(sm);
+  var pb=document.createElement("div");pb.className="pb";
+  var fb=document.createElement("i");fb.style.width=pct+"%";fb.style.background=p==="FM"?"var(--fm)":"var(--tx)";
+  pb.appendChild(fb);det.appendChild(pb);
+  CH[p].forEach(function(c,i){
+   var st=S.ch[p][i]||{},row=document.createElement("div");row.className="row";
+   var nm=document.createElement("span");nm.textContent="Ch "+(i+1)+". "+c[0]+" ("+c[1]+" pages)";row.appendChild(nm);
+   [["l","Learned"],["p","Questions solved"]].forEach(function(f){
+    var lb=document.createElement("label"),cb=document.createElement("input");
+    cb.type="checkbox";cb.checked=!!st[f[0]];
+    cb.addEventListener("change",function(){
+     S.ch[p][i]=S.ch[p][i]||{};S.ch[p][i][f[0]]=cb.checked;if(f[0]==="l"){if(cb.checked){S.ch[p][i].ld=today;S.ch[p][i].r=0}else{delete S.ch[p][i].ld;delete S.ch[p][i].r}}persist();renderExtra();
+    });
+    lb.appendChild(cb);lb.appendChild(document.createTextNode(f[1]));row.appendChild(lb);
+   });
+   det.appendChild(row);
+  });
+  host.appendChild(det);
+ });
+ renderLec();
+ renderPace();
+ renderViz();
+ var ul=$("slist");ul.textContent="";
+ var sc=S.scores.slice(-6).reverse();
+ if(!sc.length){var li=document.createElement("li");li.textContent="No scores yet.";ul.appendChild(li)}
+ sc.forEach(function(x){
+  var li=document.createElement("li");
+  li.textContent=x.d+": "+x.paper+" "+x.score+"%"+(x.score>=50?" (above the pass mark)":" (below the pass mark)");
+  ul.appendChild(li);
+ });
+}
+$("dl").addEventListener("change",function(){S.dl=this.value;persist();renderPace()});
+function resetTimerUI(){$("tbox").hidden=true;$("tbtns").hidden=false}
+function tick(){
+ if(!tm)return;
+ var left=Math.max(0,tm.end-Date.now());
+ $("tclock").textContent=z(Math.floor(left/60000))+":"+z(Math.floor(left/1000)%60);
+ if(left===0){
+  clearInterval(tm.id);
+  var k=tm.paper.toLowerCase(),e=S.entries[today]||{};
+  e[k]=(+e[k]||0)+10;S.entries[today]=e;
+  var pp=tm.paper;tm=null;
+  persist();render();
+  if($("date").value===today)fill(today);
+  resetTimerUI();
+  $("tmsg").textContent="10 minutes of "+pp+" logged. Go again?";
+ }
+}
+Array.prototype.forEach.call(document.querySelectorAll("#tbtns button"),function(b){
+ b.addEventListener("click",function(){
+  if(tm)return;
+  tm={paper:b.dataset.p,end:Date.now()+600000};
+  tm.id=setInterval(tick,500);
+  $("tpaper").textContent=tm.paper;$("tmsg").textContent="";
+  $("tbtns").hidden=true;$("tbox").hidden=false;tick();
+ });
+});
+$("tstop").addEventListener("click",function(){
+ if(!tm)return;
+ clearInterval(tm.id);tm=null;resetTimerUI();
+ $("tmsg").textContent="Stopped. Nothing was logged.";
+});
+$("sadd").addEventListener("click",function(){
+ var v=parseFloat($("sv").value);
+ if(isNaN(v)||v<0||v>100){$("smsg").textContent="Enter a score between 0 and 100.";return}
+ S.scores=S.scores||[];
+ S.scores.push({d:today,paper:$("sp").value,score:Math.round(v)});
+ $("sv").value="";$("smsg").textContent="Score added.";
+ persist();renderExtra();
+});
+function renderErrorLog(){
+ S.errorLog=S.errorLog||[];
+ var host=$("errList");host.textContent="";
+ if(!S.errorLog.length){var li=document.createElement("li");li.textContent="No mistakes logged yet. Add one after a practice question.";host.appendChild(li);return}
+ S.errorLog.slice().reverse().forEach(function(item,revIndex){
+  var actual=S.errorLog.length-1-revIndex,li=document.createElement("li");li.className="erritem";
+  var b=document.createElement("b");b.textContent=item.paper+" · "+item.topic+" · "+item.date;li.appendChild(b);
+  var m=document.createElement("p");m.textContent="Mistake: "+item.mistake;li.appendChild(m);
+  var f=document.createElement("p");f.textContent="Lesson: "+item.fix;li.appendChild(f);
+  var del=document.createElement("button");del.type="button";del.textContent="Delete";
+  del.addEventListener("click",function(){S.errorLog.splice(actual,1);persist();renderErrorLog()});
+  li.appendChild(del);host.appendChild(li);
+ });
+}
+$("errAdd").addEventListener("click",function(){
+ var topic=$("errTopic").value.trim(),mistake=$("errMistake").value.trim(),fix=$("errFix").value.trim();
+ if(!topic||!mistake||!fix){$("errMsg").textContent="Complete all three fields.";return}
+ S.errorLog=S.errorLog||[];S.errorLog.push({paper:$("errPaper").value,topic:topic,mistake:mistake,fix:fix,date:today});
+ persist();$("errTopic").value="";$("errMistake").value="";$("errFix").value="";
+ $("errMsg").textContent="Mistake saved.";renderErrorLog();
+});
+$("exportData").addEventListener("click",function(){
+ try{
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="acca-command-centre-backup-"+today+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  $("backupMsg").textContent="Backup exported. Keep it somewhere safe.";
+ }catch(e){$("backupMsg").textContent="Export failed in this browser."}
+});
+$("importTrigger").addEventListener("click",function(){$("importFile").click()});
+$("importFile").addEventListener("change",function(){
+ var file=this.files&&this.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var data=JSON.parse(reader.result);
+   if(!data||typeof data!=="object"||!data.entries||typeof data.entries!=="object")throw new Error("Invalid backup");
+   if(!window.confirm("Import this backup? It will replace the study data currently saved in this browser."))return;
+   S=data;S.errorLog=S.errorLog||[];S.targetMinutes=S.targetMinutes||210;
+   persist();fill($("date").value||today);render();buildDeck();renderErrorLog();
+   $("backupMsg").textContent="Backup restored successfully.";
+  }catch(e){$("backupMsg").textContent="That file is not a valid ACCA backup."}
+ };
+ reader.readAsText(file);this.value="";
+});
+renderErrorLog();
+
+buildDeck();
+$("themeToggle").addEventListener("click",function(){
+ var dark=document.documentElement.getAttribute("data-theme")==="dark";
+ document.documentElement.setAttribute("data-theme",dark?"light":"dark");
+ try{localStorage.setItem("acca-theme",dark?"light":"dark")}catch(e){}
+});
+try{var savedTheme=localStorage.getItem("acca-theme");if(savedTheme)document.documentElement.setAttribute("data-theme",savedTheme)}catch(e){}
+$("saveTarget").addEventListener("click",function(){
+ var v=parseInt($("targetMinutes").value,10);
+ if(!Number.isFinite(v)||v<30||v>600){$("targetMsg").textContent="Choose a target between 30 and 600 minutes.";return}
+ S.targetMinutes=v;persist();render();$("targetMsg").textContent="Daily target updated.";
+});
+$("date").value=today;$("date").max=today;
+fill(today);render();
+
+$("date").addEventListener("change",function(){if(this.value)fill(this.value);$("msg").textContent=""});
+$("exam").addEventListener("change",function(){S.exam=this.value;persist();render()});
+$("save").addEventListener("click",function(){
+ var d=$("date").value||today;
+ S.entries[d]={fm:+$("fm").value||0,tx:+$("tx").value||0,am:$("am").checked,pm:$("pm").checked,topic:$("topic").value.trim(),next:$("next").value.trim()};
+ persist();render();
+ $("msg").textContent="Saved for "+d;
+});
+
+(async function(){
+ try{
+  if(!window.claude||!claude.use)return;
+  var u=await claude.use("user"),db=await claude.use("db");
+  if(!u||!db)return;
+  var id=await u.id();if(!id)return;
+  ref=db.doc("data/users/"+id+"/journey");
+  var snap=await ref.get();
+  if(snap.exists){
+   var dta=JSON.parse(JSON.stringify(snap.data()));
+   if(dta&&dta.entries){S={entries:dta.entries,exam:dta.exam||"",ch:dta.ch||{},lec:dta.lec||{},cards:dta.cards||[],dl:dta.dl||"",scores:dta.scores||[],targetMinutes:dta.targetMinutes||210,errorLog:dta.errorLog||[]};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fill($("date").value||today);render();buildDeck()}
+  }else if(Object.keys(S.entries).length||S.exam){ref.set(JSON.parse(JSON.stringify(S))).catch(function(){})}
+ }catch(e){}
+})();
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});
+}
+})();
+</script>
+</body>
+</html>
