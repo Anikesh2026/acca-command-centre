@@ -21,3 +21,15 @@ OFFLINE AND SAVED DATA
 
 IMPORTANT
 A service worker requires HTTPS (or localhost). Opening index.html as a file:// document will not install offline PWA support.
+
+
+Version 2 upgrades:
+- Smart daily study planner with checkable tasks
+- Weekly analytics comparing the latest 7 days with the previous 7 days
+- Topic mastery indicator based on learned chapters, question completion and revision steps
+- Five-step spaced revision intervals (1, 3, 7, 14 and 30 days)
+- Full-mock score comparison and personal benchmark tracker
+- XP and achievement badges
+- Existing study data key is preserved: acca-journey-v1
+
+The mastery and rank-preparation indicators are personal planning tools, not ACCA score or rank predictions.

@@ -85,11 +85,48 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 #fshuf{width:auto;margin:0;padding:10px 14px}.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fbar label{margin:0}
 @media(max-width:560px){main{padding:16px 12px 40px}.hero{padding:21px 18px}.card{padding:16px;border-radius:15px}.qrow{align-items:flex-start;flex-wrap:wrap}.qt{flex:1 1 calc(100% - 55px)}.qb{margin-left:38px}.rings{gap:3px}.rg b{font-size:11px}.rg span{font-size:10px}.dl b{font-size:17px}}
 .erritem{padding:10px 0;border-bottom:1px solid var(--line)}.erritem:last-child{border:0}.erritem b{font-size:13px}.erritem p{margin:3px 0;color:var(--muted);font-size:13px}.erritem button{width:auto;margin:6px 0 0;padding:6px 10px;font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.analytics-tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.analytics-tile b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.analytics-tile span{font-size:12px;color:var(--muted)}
+.plan-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.plan-item:last-child{border:0}.plan-item input{width:19px;height:19px;margin-top:2px;accent-color:var(--ok);flex:0 0 auto}
+.plan-item label{margin:0;color:var(--ink);font-size:14px;flex:1}.plan-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.plan-item.done label{text-decoration:line-through;opacity:.65}
+.mastery-row{display:grid;grid-template-columns:42px 1fr 42px;gap:9px;align-items:center;margin:12px 0;font-size:13px}
+.mastery-row b{text-align:right;font-variant-numeric:tabular-nums}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.badge-tile{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px;min-height:76px}
+.badge-tile strong{display:block;font-size:13px}.badge-tile span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.badge-tile.locked{opacity:.45;filter:grayscale(1)}
+.rank-meter{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:10px 0}
+@media(min-width:650px){.analytics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main>
 <header class="hero"><div><h1>ACCA Command Centre</h1><p class="sub">TX + FM · March 2027 attempt · Learn, practise, revise, repeat.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="themeToggle" style="margin:0;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 12px">Toggle theme</button><div class="chip" id="xd">-</div></div></header>
+
+<section class="card" id="accaResources">
+<h2>Official ACCA learning resources</h2>
+<p class="note" style="margin:0 0 12px">Use the official ACCA platforms for syllabus learning and exam simulation. Your Command Centre tracks your progress separately.</p>
+<div class="two">
+  <div style="border:1px solid var(--line);border-radius:13px;padding:14px">
+    <strong>ACCA Study Hub</strong>
+    <p class="note">Free syllabus content, chapter quizzes, practice and revision questions, and flashcards for eligible active students.</p>
+    <a href="https://myacca.accaglobal.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-weight:700;color:var(--fm)">Open MyACCA →</a>
+    <p class="note">Sign in, then go to My qualifications → Qualifications progress → Exam resources → ACCA Study Hub.</p>
+  </div>
+  <div style="border:1px solid var(--line);border-radius:13px;padding:14px">
+    <strong>ACCA Practice Platform</strong>
+    <p class="note">Practise exam-standard questions and get familiar with the computer-based exam environment.</p>
+    <a href="https://www.accaglobal.com/gb/en/student/exam-support-resources/acca-practice-platform.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-weight:700;color:var(--fm)">Open Practice Platform guide →</a>
+    <p class="note">Launch the platform through ACCA's exam support resources / MyACCA where prompted.</p>
+  </div>
+</div>
+<p class="note" style="margin-top:12px"><strong>How to use them together:</strong> Study a topic in Study Hub, complete its quiz/questions, then mark the topic and log any mistakes here. Use the Practice Platform for timed exam practice and record your score in Mock Analytics.</p>
+</section>
 
 <div class="stats">
 <div class="stat k1"><b id="streak">0</b><span>day streak</span></div>
@@ -107,6 +144,53 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
  <div class="srow"><input id="targetMinutes" type="number" min="30" max="600" step="15" value="210"><button type="button" id="saveTarget">Save target</button></div>
  <p class="note">A consistent 3–4 hour study window is a useful planning baseline. The target is adjustable; it is not a measure of your worth or a guarantee of a rank.</p>
  <p id="targetMsg" class="note" role="status"></p>
+</section>
+
+<section class="card" id="smartPlanner">
+ <h2>Smart daily study planner</h2>
+ <p class="note" style="margin:0 0 8px">A suggested plan based on your daily target, due revisions, topic progress and error log. Tick tasks as you finish them.</p>
+ <div class="dl"><span>Plan for today</span><b id="planMinutes">210 min</b></div>
+ <div id="planList"></div>
+ <p class="note" id="planStatus" role="status"></p>
+</section>
+
+<section class="card">
+ <h2>Weekly performance analytics</h2>
+ <div class="analytics-grid" id="analyticsGrid"></div>
+ <div id="weeklyTrend" style="margin-top:14px"></div>
+ <p class="note">Compares the last 7 days with the previous 7 days. Only study time entered in your daily log is counted.</p>
+</section>
+
+<section class="card">
+ <h2>Topic mastery</h2>
+ <p class="note" style="margin:0 0 10px">An estimated learning indicator: learned = 30%, questions solved = 45%, revision completion = 25%. It is not an ACCA score prediction.</p>
+ <div id="masteryScores"></div>
+</section>
+
+<section class="card">
+ <h2>Mock exam comparison</h2>
+ <div id="mockComparison"></div>
+ <p class="note">Log each score with its practice type. Only entries marked Full mock count toward the full-mock target.</p>
+</section>
+
+<section class="card">
+ <h2>Rank preparation tracker</h2>
+ <p class="note" style="margin:0 0 8px">A personal preparation benchmark, not a prediction or guarantee of an All India Rank.</p>
+ <div class="two">
+  <div><label for="rankTarget">Personal score benchmark (%)</label><input id="rankTarget" type="number" min="50" max="100" value="80"></div>
+  <div><label for="mockTarget">Full mocks target</label><input id="mockTarget" type="number" min="1" max="30" value="6"></div>
+ </div>
+ <button type="button" id="saveRankTarget">Save benchmarks</button>
+ <div id="rankTracker" style="margin-top:12px"></div>
+ <p class="note" id="rankMsg" role="status"></p>
+</section>
+
+<section class="card">
+ <h2>XP & achievements</h2>
+ <div class="dl"><span>Total XP earned</span><b id="xpTotal">0 XP</b></div>
+ <div class="pb"><i id="xpFill" style="width:0%;background:var(--gold)"></i></div>
+ <p class="note" id="xpNext"></p>
+ <div class="badges" id="achievementBadges" style="margin-top:12px"></div>
 </section>
 
 <section class="card queue">
@@ -177,6 +261,7 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <div class="srow">
 <div><label for="sp">Paper</label><select id="sp"><option>FM</option><option>TX</option></select></div>
 <div style="flex:1"><label for="sv">Score (%)</label><input type="number" id="sv" min="0" max="100" inputmode="numeric"></div>
+<div style="flex:1"><label for="scoreType">Practice type</label><select id="scoreType"><option value="Timed practice">Timed practice</option><option value="Full mock">Full mock</option><option value="Timed section">Timed section</option><option value="Question practice">Question practice</option></select></div>
 <button type="button" id="sadd">Add</button>
 </div>
 <p id="smsg" role="status"></p>
@@ -247,7 +332,7 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <script>
 (function(){
 var KEY="acca-journey-v1";
-var S={entries:{},exam:"",targetMinutes:210,errorLog:[]};
+var S={entries:{},exam:"",targetMinutes:210,errorLog:[],scores:[],rankTarget:80,mockTarget:6,planChecks:{}};
 var ref=null;
 function $(i){return document.getElementById(i)}
 function z(n){return String(n).padStart(2,"0")}
@@ -407,7 +492,7 @@ function renderQueue(){
  if(q.length>6){var m=document.createElement("p");m.className="note";m.textContent="and "+(q.length-6)+" more waiting";host.appendChild(m)}
 }
 function renderViz(){renderQueue();renderRev();drawBars();drawRings();drawScores()}
-var GAP=[3,7,14];
+var GAP=[1,3,7,14,30];
 var DECK=[
 {p:"FM",q:"NPV decision rule and formula",a:"NPV = sum of (cash flow x discount factor) minus initial investment.\nAccept the project if NPV is positive."},
 {p:"FM",q:"IRR by interpolation",a:"IRR = a + [NPVa / (NPVa - NPVb)] x (b - a)\nwhere a and b are the two discount rates tried."},
@@ -485,22 +570,92 @@ function renderRev(){
  ["FM","TX"].forEach(function(p){CH[p].forEach(function(c,i){
   var st=S.ch[p][i];if(!st||!st.l)return;
   if(!st.ld){st.ld=today;changed=true}
-  var r=st.r||0;if(r>=3)return;
-  var dd=ds(addDays(new Date(st.ld+"T00:00:00"),GAP[r]));
-  if(dd<=today)due.push([p,i,r,-daysTo(dd)]);
+  var step=typeof st.reviewStep==="number"?st.reviewStep:(st.r||0);
+  if(step>=GAP.length)return;
+  var base=st.reviewedAt||st.ld;
+  var dd=ds(addDays(new Date(base+"T00:00:00"),GAP[step]));
+  if(dd<=today)due.push([p,i,step,-daysTo(dd)]);
  })});
  if(changed)persist();
- if(!due.length){var e=document.createElement("p");e.className="note";e.style.margin="0";e.textContent="No revision due today. Chapters you mark as Learned come back here after 3, 7 and 14 days.";host.appendChild(e);return}
- due.slice(0,6).forEach(function(x){
+ if(!due.length){var e=document.createElement("p");e.className="note";e.style.margin="0";e.textContent="No revision due today. Learned chapters return after 1, 3, 7, 14 and 30 days.";host.appendChild(e);return}
+ due.slice(0,8).forEach(function(x){
   var p=x[0],i=x[1],row=document.createElement("div");row.className="qrow";
   var tag=document.createElement("span");tag.className="tag "+(p==="FM"?"tf":"tt");tag.textContent=p;
   var tx=document.createElement("span");tx.className="qt";
-  tx.textContent="Ch "+(i+1)+". "+CH[p][i][0]+" (revision "+(x[2]+1)+" of 3"+(x[3]>0?", "+x[3]+" day"+(x[3]>1?"s":"")+" late":"")+")";
+  tx.textContent="Ch "+(i+1)+". "+CH[p][i][0]+" (revision "+(x[2]+1)+" of 5"+(x[3]>0?", "+x[3]+" day"+(x[3]>1?"s":"")+" late":"")+")";
   var b=document.createElement("button");b.type="button";b.className="qb rb";b.textContent="Revised";
-  b.addEventListener("click",function(){S.ch[p][i].r=(S.ch[p][i].r||0)+1;persist();renderExtra()});
+  b.addEventListener("click",function(){var st=S.ch[p][i];var step=typeof st.reviewStep==="number"?st.reviewStep:(st.r||0);st.reviewStep=step+1;st.reviewedAt=today;st.r=st.reviewStep;persist();renderExtra()});
   row.appendChild(tag);row.appendChild(tx);row.appendChild(b);host.appendChild(row);
  });
- if(due.length>6){var m=document.createElement("p");m.className="note";m.textContent="and "+(due.length-6)+" more due";host.appendChild(m)}
+ if(due.length>8){var m=document.createElement("p");m.className="note";m.textContent="and "+(due.length-8)+" more due";host.appendChild(m)}
+}
+
+function mastery(p){
+ var total=CH[p].length,score=0;
+ CH[p].forEach(function(c,i){var st=(S.ch&&S.ch[p]&&S.ch[p][i])||{};score+=(st.l?30:0)+(st.p?45:0)+(Math.min(5,typeof st.reviewStep==="number"?st.reviewStep:(st.r||0))/5*25)});
+ return Math.round(score/total);
+}
+function renderPlanner(){
+ var host=$("planList");if(!host)return;host.textContent="";
+ var target=S.targetMinutes||210,logged=mins(S.entries[today]||{}),remaining=Math.max(0,target-logged);
+ $("planMinutes").textContent=target+" min target · "+fmt(logged)+" logged";
+ var due=[];["FM","TX"].forEach(function(p){CH[p].forEach(function(c,i){var st=(S.ch[p]||{})[i];if(!st||!st.l)return;var step=typeof st.reviewStep==="number"?st.reviewStep:(st.r||0);if(step>=GAP.length)return;var base=st.reviewedAt||st.ld||today;var dd=ds(addDays(new Date(base+"T00:00:00"),GAP[step]));if(dd<=today)due.push(p+" · "+c[0])})});
+ var weak=["FM","TX"].sort(function(a,b){return mastery(a)-mastery(b)})[0];
+ var weakChapter=null;CH[weak].some(function(c,i){var st=(S.ch[weak]||{})[i]||{};if(!st.p){weakChapter={paper:weak,index:i,name:c[0]};return true}return false});
+ var tasks=[
+  {id:"revision",title:due.length?"Spaced revision":"Active recall / flashcards",detail:due.length?due.slice(0,2).join("; "):"Review formulas, tax rules and cards you previously missed",mins:Math.max(15,Math.round(target*.2))},
+  {id:"weak",title:weak+" priority topic",detail:weakChapter?"Work on: "+weakChapter.name:"Choose the weakest topic from your latest practice",mins:Math.round(target*.3)},
+  {id:"questions",title:"Exam-style question practice",detail:"Attempt questions under timed conditions, then review the method",mins:Math.round(target*.35)},
+  {id:"errors",title:"Error log & review",detail:S.errorLog&&S.errorLog.length?"Revisit "+Math.min(3,S.errorLog.length)+" recent logged mistakes":"Log and analyse any mistakes from today's practice",mins:target-Math.round(target*.2)-Math.round(target*.3)-Math.round(target*.35)}
+ ];
+ S.planChecks=S.planChecks||{};var checks=S.planChecks[today]||{};
+ tasks.forEach(function(t){var row=document.createElement("div");row.className="plan-item"+(checks[t.id]?" done":"");var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checks[t.id];cb.id="plan-"+t.id;cb.addEventListener("change",function(){S.planChecks[today]=S.planChecks[today]||{};S.planChecks[today][t.id]=cb.checked;persist();renderPlanner();renderAchievements()});var label=document.createElement("label");label.htmlFor=cb.id;label.textContent=t.title;var sm=document.createElement("small");sm.textContent=t.detail+" · "+t.mins+" min";label.appendChild(sm);row.appendChild(cb);row.appendChild(label);host.appendChild(row)});
+ var done=tasks.filter(function(t){return checks[t.id]}).length;$("planStatus").textContent=done+" of "+tasks.length+" plan tasks completed · "+fmt(remaining)+" remaining to reach today's logged-time target.";
+}
+function renderAnalytics(){
+ var now=0,prev=0,fm=0,tx=0,active=0;
+ for(var i=0;i<7;i++){var e=S.entries[ds(addDays(todayD,-i))]||{};now+=mins(e);fm+=+e.fm||0;tx+=+e.tx||0;if(mins(e)>0)active++}
+ for(var j=7;j<14;j++)prev+=mins(S.entries[ds(addDays(todayD,-j))]||{});
+ var delta=prev?Math.round((now-prev)/prev*100):(now?100:0),tiles=[
+  [fmt(now),"Study time · last 7 days"],[active+" / 7","Active study days"],[fmt(active?Math.round(now/active):0),"Average per active day"],[(delta>0?"+":"")+delta+"%","Versus previous 7 days"]
+ ];
+ var host=$("analyticsGrid");host.textContent="";tiles.forEach(function(t){var d=document.createElement("div");d.className="analytics-tile";var b=document.createElement("b");b.textContent=t[0];var sp=document.createElement("span");sp.textContent=t[1];d.appendChild(b);d.appendChild(sp);host.appendChild(d)});
+ var f=fmt(fm),t=fmt(tx);$("weeklyTrend").textContent="FM: "+f+" · TX: "+t+" · Total: "+fmt(now);
+}
+function renderMastery(){
+ var host=$("masteryScores");host.textContent="";["FM","TX"].forEach(function(p){var pct=mastery(p),row=document.createElement("div");row.className="mastery-row";var name=document.createElement("strong");name.textContent=p;var pb=document.createElement("div");pb.className="pb";pb.style.margin=0;var fill=document.createElement("i");fill.style.width=pct+"%";fill.style.background=p==="FM"?"var(--fm)":"var(--tx)";pb.appendChild(fill);var val=document.createElement("b");val.textContent=pct+"%";row.appendChild(name);row.appendChild(pb);row.appendChild(val);host.appendChild(row)});
+}
+function renderMockComparison(){
+ var host=$("mockComparison");host.textContent="";["FM","TX"].forEach(function(p){var scores=(S.scores||[]).filter(function(x){return x.paper===p&&x.kind==="Full mock"});var avg=scores.length?Math.round(scores.reduce(function(a,x){return a+x.score},0)/scores.length):0;var latest=scores.length?scores[scores.length-1].score:null;var row=document.createElement("div");row.className="dl";var a=document.createElement("span");a.textContent=p+" · "+scores.length+" full mocks";var b=document.createElement("b");b.textContent=scores.length?"Avg "+avg+"% · Latest "+latest+"%":"No full mocks logged";row.appendChild(a);row.appendChild(b);host.appendChild(row)});
+}
+function renderRankTracker(){
+ var rt=S.rankTarget||80,mt=S.mockTarget||6,host=$("rankTracker");var mocks=(S.scores||[]).filter(function(x){return x.kind==="Full mock"});var avg=mocks.length?Math.round(mocks.reduce(function(a,x){return a+x.score},0)/mocks.length):0;var countPct=Math.min(100,Math.round(mocks.length/mt*100));host.textContent="";
+ var r1=document.createElement("div");r1.className="rank-meter";var a=document.createElement("span");a.textContent="Full mocks completed";var b=document.createElement("b");b.textContent=mocks.length+" / "+mt;r1.appendChild(a);r1.appendChild(b);host.appendChild(r1);var pb=document.createElement("div");pb.className="pb";var fi=document.createElement("i");fi.style.width=countPct+"%";fi.style.background="var(--ok)";pb.appendChild(fi);host.appendChild(pb);
+ var r2=document.createElement("div");r2.className="rank-meter";var c=document.createElement("span");c.textContent="Average full-mock score";var d=document.createElement("b");d.textContent=mocks.length?avg+"%":"Not available";r2.appendChild(c);r2.appendChild(d);host.appendChild(r2);
+ var r3=document.createElement("p");r3.className="note";r3.textContent=mocks.length?(avg>=rt?"Your current mock average has reached your personal benchmark.":(rt-avg)+" percentage points below your personal benchmark."):"Log full mock results to start measuring your progress against your own benchmark.";host.appendChild(r3);
+}
+function renderAchievements(){
+ var study=Object.keys(S.entries||{}).reduce(function(a,k){return a+mins(S.entries[k])},0),learned=0,solved=0,reviews=0;
+ ["FM","TX"].forEach(function(p){CH[p].forEach(function(c,i){var st=(S.ch&&S.ch[p]&&S.ch[p][i])||{};if(st.l)learned++;if(st.p)solved++;reviews+=typeof st.reviewStep==="number"?st.reviewStep:(st.r||0)})});
+ var planDone=Object.keys(S.planChecks||{}).reduce(function(a,d){return a+Object.keys(S.planChecks[d]||{}).filter(function(k){return S.planChecks[d][k]}).length},0);
+ var xp=Math.floor(study/10)+learned*20+solved*25+reviews*10+((S.scores||[]).length*10)+planDone*5;
+ var levels=[0,250,600,1000,1600,2400],next=levels.filter(function(x){return x>xp})[0]||levels[levels.length-1],prev=levels.filter(function(x){return x<=xp}).pop()||0,pct=next===prev?100:Math.round((xp-prev)/(next-prev)*100);
+ $("xpTotal").textContent=xp+" XP";$("xpFill").style.width=pct+"%";$("xpNext").textContent=next>xp?(next-xp)+" XP to the next level.":"Top XP level reached.";
+ var badges=[
+  ["First steps","Log your first study day",Object.keys(S.entries||{}).some(function(k){return mins(S.entries[k])>0})],
+  ["Five-day focus","Log study on 5 different days",Object.keys(S.entries||{}).filter(function(k){return mins(S.entries[k])>0}).length>=5],
+  ["Lecture builder","Watch 10 lectures",(lecOf("FM").done+lecOf("TX").done)>=10],
+  ["Chapter learner","Learn 5 chapters",learned>=5],
+  ["Question finisher","Solve 5 chapter question sets",solved>=5],
+  ["Revision habit","Complete 10 revisions",reviews>=10],
+  ["Mock milestone","Complete 3 full mocks",(S.scores||[]).filter(function(x){return x.kind==="Full mock"}).length>=3],
+  ["Planner pro","Complete 10 plan tasks",planDone>=10]
+ ];
+ var host=$("achievementBadges");host.textContent="";badges.forEach(function(x){var d=document.createElement("div");d.className="badge-tile"+(x[2]?"":" locked");var b=document.createElement("strong");b.textContent=(x[2]?"🏅 ":"🔒 ")+x[0];var sp=document.createElement("span");sp.textContent=x[1];d.appendChild(b);d.appendChild(sp);host.appendChild(d)});
+}
+function renderNewFeatures(){
+ $("rankTarget").value=S.rankTarget||80;$("mockTarget").value=S.mockTarget||6;
+ renderPlanner();renderAnalytics();renderMastery();renderMockComparison();renderRankTracker();renderAchievements();
 }
 function renderExtra(){
  S.ch=S.ch||{};S.scores=S.scores||[];
@@ -525,7 +680,7 @@ function renderExtra(){
     var lb=document.createElement("label"),cb=document.createElement("input");
     cb.type="checkbox";cb.checked=!!st[f[0]];
     cb.addEventListener("change",function(){
-     S.ch[p][i]=S.ch[p][i]||{};S.ch[p][i][f[0]]=cb.checked;if(f[0]==="l"){if(cb.checked){S.ch[p][i].ld=today;S.ch[p][i].r=0}else{delete S.ch[p][i].ld;delete S.ch[p][i].r}}persist();renderExtra();
+     S.ch[p][i]=S.ch[p][i]||{};S.ch[p][i][f[0]]=cb.checked;if(f[0]==="l"){if(cb.checked){S.ch[p][i].ld=today;S.ch[p][i].r=0;S.ch[p][i].reviewStep=0;delete S.ch[p][i].reviewedAt}else{delete S.ch[p][i].ld;delete S.ch[p][i].r;delete S.ch[p][i].reviewStep;delete S.ch[p][i].reviewedAt}}persist();renderExtra();
     });
     lb.appendChild(cb);lb.appendChild(document.createTextNode(f[1]));row.appendChild(lb);
    });
@@ -541,11 +696,13 @@ function renderExtra(){
  if(!sc.length){var li=document.createElement("li");li.textContent="No scores yet.";ul.appendChild(li)}
  sc.forEach(function(x){
   var li=document.createElement("li");
-  li.textContent=x.d+": "+x.paper+" "+x.score+"%"+(x.score>=50?" (above the pass mark)":" (below the pass mark)");
+  li.textContent=x.d+": "+x.paper+" "+x.score+"%"+(x.kind?" · "+x.kind:"")+(x.score>=50?" (above the pass mark)":" (below the pass mark)");
   ul.appendChild(li);
  });
+ renderNewFeatures();
 }
 $("dl").addEventListener("change",function(){S.dl=this.value;persist();renderPace()});
+$("saveRankTarget").addEventListener("click",function(){var r=parseInt($("rankTarget").value,10),m=parseInt($("mockTarget").value,10);if(!Number.isFinite(r)||r<50||r>100||!Number.isFinite(m)||m<1||m>30){$("rankMsg").textContent="Set a score benchmark from 50–100% and 1–30 full mocks.";return}S.rankTarget=r;S.mockTarget=m;persist();renderNewFeatures();$("rankMsg").textContent="Your personal benchmarks have been saved."});
 function resetTimerUI(){$("tbox").hidden=true;$("tbtns").hidden=false}
 function tick(){
  if(!tm)return;
@@ -580,7 +737,7 @@ $("sadd").addEventListener("click",function(){
  var v=parseFloat($("sv").value);
  if(isNaN(v)||v<0||v>100){$("smsg").textContent="Enter a score between 0 and 100.";return}
  S.scores=S.scores||[];
- S.scores.push({d:today,paper:$("sp").value,score:Math.round(v)});
+ S.scores.push({d:today,paper:$("sp").value,score:Math.round(v),kind:$("scoreType").value});
  $("sv").value="";$("smsg").textContent="Score added.";
  persist();renderExtra();
 });
@@ -621,7 +778,7 @@ $("importFile").addEventListener("change",function(){
    var data=JSON.parse(reader.result);
    if(!data||typeof data!=="object"||!data.entries||typeof data.entries!=="object")throw new Error("Invalid backup");
    if(!window.confirm("Import this backup? It will replace the study data currently saved in this browser."))return;
-   S=data;S.errorLog=S.errorLog||[];S.targetMinutes=S.targetMinutes||210;
+   S=data;S.errorLog=S.errorLog||[];S.targetMinutes=S.targetMinutes||210;S.scores=S.scores||[];S.rankTarget=S.rankTarget||80;S.mockTarget=S.mockTarget||6;S.planChecks=S.planChecks||{};
    persist();fill($("date").value||today);render();buildDeck();renderErrorLog();
    $("backupMsg").textContent="Backup restored successfully.";
   }catch(e){$("backupMsg").textContent="That file is not a valid ACCA backup."}
@@ -664,7 +821,7 @@ $("save").addEventListener("click",function(){
   var snap=await ref.get();
   if(snap.exists){
    var dta=JSON.parse(JSON.stringify(snap.data()));
-   if(dta&&dta.entries){S={entries:dta.entries,exam:dta.exam||"",ch:dta.ch||{},lec:dta.lec||{},cards:dta.cards||[],dl:dta.dl||"",scores:dta.scores||[],targetMinutes:dta.targetMinutes||210,errorLog:dta.errorLog||[]};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fill($("date").value||today);render();buildDeck()}
+   if(dta&&dta.entries){S={entries:dta.entries,exam:dta.exam||"",ch:dta.ch||{},lec:dta.lec||{},cards:dta.cards||[],dl:dta.dl||"",scores:dta.scores||[],targetMinutes:dta.targetMinutes||210,errorLog:dta.errorLog||[],rankTarget:dta.rankTarget||80,mockTarget:dta.mockTarget||6,planChecks:dta.planChecks||{}};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fill($("date").value||today);render();buildDeck()}
   }else if(Object.keys(S.entries).length||S.exam){ref.set(JSON.parse(JSON.stringify(S))).catch(function(){})}
  }catch(e){}
 })();
