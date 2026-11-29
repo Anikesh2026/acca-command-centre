@@ -9,27 +9,29 @@
 <meta name="apple-mobile-web-app-title" content="ACCA Command">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ACCA Command Centre | TX + FM March 2027</title>
+<title>ACCA Command Centre | TX + FM March 2027 · Friendly Edition</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
 <style>
 :root{
- --bg:#f4f6fb;--surface:#fff;--ink:#172033;--muted:#69758a;--line:#e2e7f0;
- --fm:#1677c8;--tx:#8755c7;--ok:#159b70;--gold:#d89417;--pink:#df4778;--hero:#111b3b;
+ --bg:#f7f8ff;--surface:#fff;--ink:#18213b;--muted:#64718b;--line:#e4e8f5;
+ --fm:#1688e8;--tx:#9254df;--ok:#159e78;--gold:#e6a21a;--pink:#e94f86;--hero:#202d68;--orange:#f07845;--teal:#18a7a0;
  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
 :root[data-theme="dark"]{--bg:#0c1224;--surface:#151e35;--ink:#edf2ff;--muted:#a0acc2;--line:#2a3552;--fm:#55b6f4;--tx:#bd98f5;--ok:#45d2a0;--gold:#f5bd58;--pink:#ff7fa8;--hero:#202b5c;color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1224;--surface:#151e35;--ink:#edf2ff;--muted:#a0acc2;--line:#2a3552;--fm:#55b6f4;--tx:#bd98f5;--ok:#45d2a0;--gold:#f5bd58;--pink:#ff7fa8;--hero:#202b5c;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
 main{max-width:1040px;margin:0 auto;padding:28px 22px 64px}
 h1{font-size:clamp(27px,4vw,38px);font-weight:800;margin:0 0 5px;letter-spacing:-.04em}
 h2{font-size:17px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
 h2:before{content:"";width:5px;height:19px;border-radius:5px;background:var(--fm)}
 h3{font-size:15px;font-weight:700;margin:16px 0 7px}
 .sub{color:#d7def8;margin:0;font-size:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px rgba(20,35,70,.035)}
-.hero{background:linear-gradient(120deg,var(--hero),#273777);color:#fff;border-radius:22px;padding:26px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:5px solid var(--tx);box-shadow:0 12px 30px rgba(20,30,75,.16)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 7px 24px rgba(38,52,105,.055);border-top:4px solid var(--accent,var(--fm))}
+.card:nth-of-type(2n){--accent:var(--tx)}.card:nth-of-type(3n){--accent:var(--teal)}.card:nth-of-type(4n){--accent:var(--orange)}
+.card h2:before{background:var(--accent,var(--fm))}
+.hero{background:linear-gradient(120deg,#202d68 0%,#4057b8 58%,#8754c7 100%);color:#fff;border-radius:22px;padding:26px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:5px solid #ffb64a;box-shadow:0 12px 30px rgba(20,30,75,.16)}
 .hero h1{color:#fff}.hero .sub{color:#d7def8}
 .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -48,7 +50,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,#fcard:focus-visib
 .ticks{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
 .ticks label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)}
 .ticks input,.row input{width:18px;height:18px;accent-color:var(--ok)}
-button{font:700 14px "Schibsted Grotesk",system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:11px;padding:12px 16px;margin-top:14px;cursor:pointer;transition:transform .15s,opacity .15s}
+button{font:700 14px "Schibsted Grotesk",system-ui,sans-serif;background:linear-gradient(120deg,var(--fm),#5269d7);color:#fff;border:0;border-radius:11px;padding:12px 16px;margin-top:14px;cursor:pointer;transition:transform .15s,opacity .15s}
 button:hover{transform:translateY(-1px);opacity:.92}
 #msg{min-height:22px;color:var(--ok);font-weight:700;margin:8px 0 0;text-align:center}
 .note{color:var(--muted);font-size:12px;margin:8px 0 0}
@@ -83,6 +85,21 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 .two .miss{margin-top:0;background:var(--pink);color:#fff}.two .got{margin-top:0;background:var(--ok);color:#fff}
 #fdel{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 12px;font-size:13px;margin:8px 0 0;width:auto}
 #fshuf{width:auto;margin:0;padding:10px 14px}.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fbar label{margin:0}
+
+.quick-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 12px;margin:0 0 8px;scrollbar-width:thin}
+.quick-nav a{flex:0 0 auto;text-decoration:none;color:#34447f;background:#e9edff;border:1px solid #d9e0ff;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+.quick-nav a:nth-child(2n){color:#7040ad;background:#f2eaff;border-color:#e6d8ff}
+.quick-nav a:nth-child(3n){color:#087c79;background:#e3f8f5;border-color:#c8eee9}
+.welcome-guide{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:0 0 16px;border-radius:16px;background:linear-gradient(110deg,#fff5df,#fff0f5 55%,#f0edff);border:1px solid #f1dfeb;color:#293456}
+.welcome-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:#fff;color:#d78a17;font-size:22px;font-weight:900}
+.welcome-guide strong{font-size:14px}.welcome-guide p{margin:3px 0 0;color:#5d6681;font-size:12px;line-height:1.5}
+.section-kicker{font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--accent,var(--fm));margin:-3px 0 6px}
+.card{scroll-margin-top:14px}
+.stat:nth-child(1){background:linear-gradient(145deg,#fffaf0,#fff)}.stat:nth-child(2){background:linear-gradient(145deg,#eff8ff,#fff)}.stat:nth-child(3){background:linear-gradient(145deg,#effbf6,#fff)}.stat:nth-child(4){background:linear-gradient(145deg,#fff1f6,#fff)}
+#accaResources>div>div:first-child{background:linear-gradient(145deg,#eef7ff,#fff);border-color:#cfe7ff!important}
+#accaResources>div>div:last-child{background:linear-gradient(145deg,#f5efff,#fff);border-color:#e4d6ff!important}
+input,select{min-height:44px}button{min-height:42px}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:560px){main{padding:16px 12px 40px}.hero{padding:21px 18px}.card{padding:16px;border-radius:15px}.qrow{align-items:flex-start;flex-wrap:wrap}.qt{flex:1 1 calc(100% - 55px)}.qb{margin-left:38px}.rings{gap:3px}.rg b{font-size:11px}.rg span{font-size:10px}.dl b{font-size:17px}}
 .erritem{padding:10px 0;border-bottom:1px solid var(--line)}.erritem:last-child{border:0}.erritem b{font-size:13px}.erritem p{margin:3px 0;color:var(--muted);font-size:13px}.erritem button{width:auto;margin:6px 0 0;padding:6px 10px;font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 
@@ -102,15 +119,45 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 .badge-tile.locked{opacity:.45;filter:grayscale(1)}
 .rank-meter{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:10px 0}
 @media(min-width:650px){.analytics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.section-description{margin:-8px 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+.app-layout{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1500px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:#17234d;color:#eef2ff;padding:24px 15px 18px;display:flex;flex-direction:column;gap:5px}
+.side-brand{display:flex;align-items:center;gap:11px;padding:5px 9px 24px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#55b6f4,#bd98f5);display:grid;place-items:center;color:#17234d;font-weight:900;font-size:21px}.side-brand strong{display:block;font-size:15px}.side-brand small{display:block;color:#aebbe2;font-size:11px;margin-top:1px}
+.side-label{font-size:10px;letter-spacing:.13em;font-weight:900;color:#91a1d3;margin:17px 10px 5px}.side-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#dce5ff;text-decoration:none;font-size:13px;font-weight:650;transition:background .15s}.side-link span{width:19px;text-align:center;font-size:16px;color:#a9c9ff}.side-link:hover,.side-link.active{background:#2b3b75;color:#fff}.side-link.active{box-shadow:inset 3px 0 #ffbd59}.side-footer{margin-top:auto;padding:15px 11px;border-radius:13px;background:#253566}.side-footer strong,.side-footer small{display:block}.side-footer strong{font-size:12px}.side-footer small{font-size:11px;color:#b7c5ec;margin-top:4px}.main-area{min-width:0}.main-area main{max-width:1100px;margin:0 auto;padding:28px 24px 64px}.mobile-menu{display:none}
+@media(max-width:850px){.app-layout{display:block}.sidebar{position:relative;height:auto;display:none;padding:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.sidebar.open{display:grid}.side-brand,.side-footer{grid-column:1/-1}.side-brand{padding:5px 9px 12px}.side-label{grid-column:1/-1;margin:10px 8px 2px}.side-link{font-size:12px;padding:9px}.mobile-menu{display:flex;align-items:center;gap:8px;margin:10px 12px 0;background:#253566;color:#fff;padding:9px 13px}.main-area main{padding:14px 12px 44px}}
+@media(min-width:851px){.sidebar{display:flex!important}}
+
 </style>
 </head>
 <body>
+<div class="app-layout">
+<aside class="sidebar" id="appSidebar" aria-label="Dashboard navigation">
+  <div class="side-brand"><div class="brand-mark">A</div><div><strong>ACCA Hub</strong><small>TX + FM · 2027</small></div></div>
+  <p class="side-label">WORKSPACE</p>
+  <a class="side-link active" href="#today"><span>⌂</span> Overview</a>
+  <a class="side-link" href="#smartPlanner"><span>▦</span> Daily study plan</a>
+  <a class="side-link" href="#accaResources"><span>↗</span> ACCA resources</a>
+  <p class="side-label">MY PROGRESS</p>
+  <a class="side-link" href="#chapterProgress"><span>▤</span> Chapter tracker</a>
+  <a class="side-link" href="#lectureTracker"><span>▶</span> Lectures</a>
+  <a class="side-link" href="#reviseToday"><span>↻</span> Revision</a>
+  <a class="side-link" href="#practiceScores"><span>✓</span> Practice & mocks</a>
+  <a class="side-link" href="#errorLog"><span>!</span> Exam error log</a>
+  <p class="side-label">TOOLS</p>
+  <a class="side-link" href="#flashcards"><span>▣</span> Flashcards</a>
+  <a class="side-link" href="#deadlines"><span>◷</span> Deadlines</a>
+  <a class="side-link" href="#backup"><span>⬇</span> Backup & restore</a>
+  <div class="side-footer"><strong>One topic at a time.</strong><small>Consistency beats cramming.</small></div>
+</aside>
+<div class="main-area"><button type="button" class="mobile-menu" id="mobileMenu" aria-expanded="false" aria-controls="appSidebar">☰ <span>Menu</span></button>
 <main>
 <header class="hero"><div><h1>ACCA Command Centre</h1><p class="sub">TX + FM · March 2027 attempt · Learn, practise, revise, repeat.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="themeToggle" style="margin:0;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 12px">Toggle theme</button><div class="chip" id="xd">-</div></div></header>
 
 <section class="card" id="accaResources">
+<div class="section-kicker">OFFICIAL LEARNING TOOLS</div>
 <h2>Official ACCA learning resources</h2>
-<p class="note" style="margin:0 0 12px">Use the official ACCA platforms for syllabus learning and exam simulation. Your Command Centre tracks your progress separately.</p>
+<p class="note" style="margin:0 0 12px">Study and practise on ACCA websites. Then come back here to record what you completed. This app does not automatically read your ACCA account.</p>
 <div class="two">
   <div style="border:1px solid var(--line);border-radius:13px;padding:14px">
     <strong>ACCA Study Hub</strong>
@@ -128,6 +175,13 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <p class="note" style="margin-top:12px"><strong>How to use them together:</strong> Study a topic in Study Hub, complete its quiz/questions, then mark the topic and log any mistakes here. Use the Practice Platform for timed exam practice and record your score in Mock Analytics.</p>
 </section>
 
+<nav class="quick-nav" aria-label="Dashboard shortcuts">
+ <a href="#today">Today</a><a href="#smartPlanner">Study plan</a><a href="#accaResources">ACCA resources</a><a href="#chapterProgress">Chapters</a><a href="#practiceScores">Practice</a><a href="#backup">Backup</a>
+</nav>
+<section class="welcome-guide" aria-label="How to use your dashboard">
+ <div class="welcome-icon">✦</div><div><strong>Your study day, made simple</strong><p>1. Open your plan · 2. Study using ACCA resources · 3. Tick chapter progress · 4. Log your time and practice score.</p></div>
+</section>
+
 <div class="stats">
 <div class="stat k1"><b id="streak">0</b><span>day streak</span></div>
 <div class="stat k2"><b id="week">0h</b><span>last 7 days</span></div>
@@ -135,7 +189,8 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <div class="stat k4"><b id="qp">0</b><span>chapters waiting for questions</span></div>
 </div>
 
-<section class="card" id="targetCard">
+<section class="card" id="today">
+ <div class="section-kicker">YOUR DAILY CHECK-IN</div>
  <h2>Daily study target</h2>
  <div class="dl"><span>Today's logged study time</span><b id="todayTime">0m</b></div>
  <div class="pb"><i id="targetFill" style="width:0%;background:var(--ok)"></i></div>
@@ -148,33 +203,37 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 
 <section class="card" id="smartPlanner">
  <h2>Smart daily study planner</h2>
- <p class="note" style="margin:0 0 8px">A suggested plan based on your daily target, due revisions, topic progress and error log. Tick tasks as you finish them.</p>
+ <p class="note" style="margin:0 0 8px">Your suggested to-do list for today. Tick each task when you finish it. You can change your daily target above.</p>
  <div class="dl"><span>Plan for today</span><b id="planMinutes">210 min</b></div>
  <div id="planList"></div>
  <p class="note" id="planStatus" role="status"></p>
 </section>
 
-<section class="card">
+<section class="card" id="weeklyAnalytics">
  <h2>Weekly performance analytics</h2>
+<p class="section-description">See how consistently you studied this week.</p>
  <div class="analytics-grid" id="analyticsGrid"></div>
  <div id="weeklyTrend" style="margin-top:14px"></div>
  <p class="note">Compares the last 7 days with the previous 7 days. Only study time entered in your daily log is counted.</p>
 </section>
 
-<section class="card">
+<section class="card" id="topicMastery">
  <h2>Topic mastery</h2>
+<p class="section-description">Know which chapters are strong and which need another round.</p>
  <p class="note" style="margin:0 0 10px">An estimated learning indicator: learned = 30%, questions solved = 45%, revision completion = 25%. It is not an ACCA score prediction.</p>
  <div id="masteryScores"></div>
 </section>
 
-<section class="card">
+<section class="card" id="mockAnalytics">
  <h2>Mock exam comparison</h2>
+<p class="section-description">Compare your practice scores and spot progress over time.</p>
  <div id="mockComparison"></div>
  <p class="note">Log each score with its practice type. Only entries marked Full mock count toward the full-mock target.</p>
 </section>
 
-<section class="card">
+<section class="card" id="rankTracker">
  <h2>Rank preparation tracker</h2>
+<p class="section-description">Set a personal benchmark and build exam confidence.</p>
  <p class="note" style="margin:0 0 8px">A personal preparation benchmark, not a prediction or guarantee of an All India Rank.</p>
  <div class="two">
   <div><label for="rankTarget">Personal score benchmark (%)</label><input id="rankTarget" type="number" min="50" max="100" value="80"></div>
@@ -185,35 +244,40 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
  <p class="note" id="rankMsg" role="status"></p>
 </section>
 
-<section class="card">
+<section class="card" id="achievements">
  <h2>XP & achievements</h2>
+<p class="section-description">Small milestones that celebrate steady effort.</p>
  <div class="dl"><span>Total XP earned</span><b id="xpTotal">0 XP</b></div>
  <div class="pb"><i id="xpFill" style="width:0%;background:var(--gold)"></i></div>
  <p class="note" id="xpNext"></p>
  <div class="badges" id="achievementBadges" style="margin-top:12px"></div>
 </section>
 
-<section class="card queue">
+<section class="card queue" id="questionQueue">
 <h2>Questions to solve next</h2>
-<p class="note" style="margin:0 0 8px">A chapter is only finished once its questions are solved. Learn it, then solve it.</p>
+<p class="section-description">Finish the questions after learning each chapter.</p>
+<p class="note" style="margin:0 0 8px">Simple rule: first tick “Learned”, then tick “Questions solved” after you practise.</p>
 <div id="queue"></div>
 </section>
 
-<section class="card">
+<section class="card" id="reviseToday">
 <h2>Revise today</h2>
+<p class="section-description">Review topics that are due for another look.</p>
 <div id="rev"></div>
 </section>
 
-<section class="card">
+<section class="card" id="focusTimer">
 <h2>Can’t start? Do 10 minutes</h2>
+<p class="section-description">A short focus session can help you get started.</p>
 <p class="note" style="margin:0 0 12px">Pick a paper. When the timer ends, the 10 minutes are logged for you.</p>
 <div class="two" id="tbtns"><button type="button" class="bt" data-p="FM">Start FM</button><button type="button" class="bt bx" data-p="TX">Start TX</button></div>
 <div id="tbox" hidden><div id="tclock">10:00</div><span id="tpaper"></span><button type="button" id="tstop">Stop</button></div>
 <p id="tmsg" role="status"></p>
 </section>
 
-<section class="card">
+<section class="card" id="dailyLog">
 <h2>Log a day</h2>
+<p class="section-description">Record the time you spent on TX and FM today.</p>
 <label for="date">Date</label>
 <input type="date" id="date">
 <div class="two">
@@ -232,32 +296,37 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <p id="msg" role="status"></p>
 </section>
 
-<section class="card">
+<section class="card" id="studyChart">
 <h2>Study minutes, last 14 days</h2>
+<p class="section-description">A quick visual of your recent study sessions.</p>
 <div id="cbars"></div>
 <p class="note"><span class="dot fmd"></span>FM<span class="dot txd"></span>TX. Today is highlighted.</p>
 </section>
 
-<section class="card">
+<section class="card" id="progressOverview">
 <h2>Where you stand</h2>
+<p class="section-description">Your overall learning progress at a glance.</p>
 <div class="rings" id="crings"></div>
 </section>
 
-<section class="card">
+<section class="card" id="lectureTracker">
 <h2>Lectures watched</h2>
+<p class="section-description">Track recorded classes as you complete them.</p>
 <div id="lec"></div>
 <p class="note">FM: Anshul Mittal playlist (68 videos). TX: OpenTuition FA2025 playlist (61 videos). Change a total if a playlist changes.</p>
 </section>
 
-<section class="card">
+<section class="card" id="chapterProgress">
 <h2>Chapter progress</h2>
+<p class="section-description">Mark a chapter learned, then mark its questions complete.</p>
 <p class="note" style="margin:0">Tick Learned when you finish a chapter, then tick Questions solved once you have worked through its questions. A learned chapter without solved questions shows in the queue at the top.</p>
 <p class="note">Page counts come from the Kaplan contents pages. ACCA lists no FM syllabus changes for 2026/27, so the FM book still applies.</p>
 <div id="syl"></div>
 </section>
 
-<section class="card">
+<section class="card" id="practiceScores">
 <h2>Practice scores</h2>
+<p class="section-description">Record mock and timed-question scores here.</p>
 <div class="srow">
 <div><label for="sp">Paper</label><select id="sp"><option>FM</option><option>TX</option></select></div>
 <div style="flex:1"><label for="sv">Score (%)</label><input type="number" id="sv" min="0" max="100" inputmode="numeric"></div>
@@ -270,9 +339,10 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <p class="note">The pass mark is 50%. Log full mocks and timed sections here.</p>
 </section>
 
-<section class="card">
+<section class="card" id="errorLog">
  <h2>Exam error log</h2>
- <p class="note" style="margin:0 0 8px">Record mistakes from practice and revisit the reason, not just the correct answer.</p>
+<p class="section-description">Capture mistakes so you can learn from them.</p>
+ <p class="note" style="margin:0 0 8px">Write down the topic, what confused you and the correct method. Review these mistakes before your next mock.</p>
  <div class="two">
   <div><label for="errPaper">Paper</label><select id="errPaper"><option>TX</option><option>FM</option></select></div>
   <div><label for="errTopic">Topic</label><input type="text" id="errTopic" maxlength="100" placeholder="e.g. corporation tax"></div>
@@ -282,15 +352,17 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
  <button type="button" id="errAdd">Add to error log</button>
  <p id="errMsg" class="note" role="status"></p><ul id="errList"></ul>
 </section>
-<section class="card">
+<section class="card" id="backup">
  <h2>Backup & restore</h2>
- <p class="note" style="margin:0 0 8px">Export your progress to move it between your computer and iPhone or keep a safe copy.</p>
+<p class="section-description">Keep a safe copy of your study records.</p>
+ <p class="note" style="margin:0 0 8px">Save a copy of your study progress regularly. To move data to another device, export here and import the file there.</p>
  <div class="two"><button type="button" id="exportData">Export backup</button><button type="button" id="importTrigger" class="bt">Import backup</button></div>
  <input type="file" id="importFile" accept="application/json,.json" hidden>
  <p id="backupMsg" class="note" role="status"></p>
 </section>
-<section class="card">
+<section class="card" id="flashcards">
 <h2>Flashcards</h2>
+<p class="section-description">Test your memory with quick question-and-answer cards.</p>
 <div class="fbar"><label for="ff" style="margin:0">Deck</label><select id="ff"><option>All</option><option>FM</option><option>TX</option><option>Mine</option></select><button type="button" id="fshuf">Shuffle</button></div>
 <div id="fcard" role="button" tabindex="0" aria-label="Flashcard, tap to flip"></div>
 <div class="two"><button type="button" class="miss" id="fmiss">Missed it</button><button type="button" class="got" id="fgot">Got it</button></div>
@@ -306,8 +378,9 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <p class="note">TX figures come from the rates table in your Kaplan text, which is also given to you in the exam, so focus on knowing how to apply them. Check the FM formulas against the formula sheet in your book.</p>
 </section>
 
-<section class="card">
+<section class="card" id="deadlines">
 <h2>Deadlines</h2>
+<p class="section-description">Keep important study and exam dates visible.</p>
 <div class="dl"><span>Finish learning both books</span><b id="d1">-</b></div>
 <div class="dl"><span>Lectures to watch per day to hit it</span><b id="d3">-</b></div>
 <div class="dl"><span>March exam</span><b id="d2">Set date</b></div>
@@ -318,17 +391,19 @@ svg{max-width:100%;height:auto}.dot{display:inline-block;width:9px;height:9px;bo
 <p class="note">Check the exact FM and TX dates on the ACCA site, then enter the first one here.</p>
 </section>
 
-<section class="card">
+<section class="card" id="studyHeatmap">
 <h2>Last 12 weeks</h2>
+<p class="section-description">See your consistency across the last twelve weeks.</p>
 <div class="grid" id="grid" aria-label="Heat map of study minutes per day"></div>
 <p class="note">Darker means more minutes. The outlined square is today.</p>
 </section>
 
-<section class="card">
+<section class="card" id="recentEntries">
 <h2>Recent entries</h2>
+<p class="section-description">Review what you have logged recently.</p>
 <ul id="recent"></ul>
 </section>
-</main>
+</main></div></div>
 <script>
 (function(){
 var KEY="acca-journey-v1";
@@ -765,7 +840,7 @@ $("errAdd").addEventListener("click",function(){
 $("exportData").addEventListener("click",function(){
  try{
   var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="acca-command-centre-backup-"+today+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  a.href=url;a.download="acca-command-centre-backup-"+today+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);
   $("backupMsg").textContent="Backup exported. Keep it somewhere safe.";
  }catch(e){$("backupMsg").textContent="Export failed in this browser."}
 });
@@ -825,6 +900,11 @@ $("save").addEventListener("click",function(){
   }else if(Object.keys(S.entries).length||S.exam){ref.set(JSON.parse(JSON.stringify(S))).catch(function(){})}
  }catch(e){}
 })();
+
+var menuButton=document.getElementById("mobileMenu"),side=document.getElementById("appSidebar");
+if(menuButton&&side){menuButton.addEventListener("click",function(){var opened=side.classList.toggle("open");menuButton.setAttribute("aria-expanded",opened?"true":"false")});}
+Array.prototype.forEach.call(document.querySelectorAll(".side-link"),function(link){link.addEventListener("click",function(){Array.prototype.forEach.call(document.querySelectorAll(".side-link"),function(x){x.classList.remove("active")});link.classList.add("active");if(window.innerWidth<=850&&side){side.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}})});
+
 if("serviceWorker" in navigator && location.protocol!=="file:"){
  window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});
 }
